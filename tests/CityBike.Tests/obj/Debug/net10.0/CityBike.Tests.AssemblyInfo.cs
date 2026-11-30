@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CityBike.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2bc50f231ea196b7bd6288ace3f54d7bb6731359")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1f234d77076a453e2f4d0060555682191a993f37")]
 [assembly: System.Reflection.AssemblyProductAttribute("CityBike.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CityBike.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

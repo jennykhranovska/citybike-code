@@ -96,4 +96,25 @@ public class BookingServiceTests
 
     unlockClient.Verify(x => x.Unlock(1), Times.Once());
   }
+  [Fact]
+  public void Book_UnlockFails_ReturnsUnlockFailed()
+  {
+    var bikes = new Mock<IBikeRepository>();
+    var unlockClient = new Mock<IUnlockClient>();
+
+    var bike = new Bike(1, "Available", 82);
+
+    bikes.Setup(x => x.GetById(1)).Returns(bike);
+    unlockClient.Setup(x => x.Unlock(1)).Returns(false);
+
+    var service = new BookingService(
+        bikes.Object,
+        unlockClient.Object
+    );
+
+    var result = service.Book(1);
+
+    Assert.Equal(BookingResult.UnlockFailed, result);
+    unlockClient.Verify(x => x.Unlock(1), Times.Once());
+  }
 }
