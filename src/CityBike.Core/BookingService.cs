@@ -27,7 +27,7 @@ public class BookingService
       return BookingResult.BikeNotAvailable;
     }
 
-    if (bike.BatteryPercent <= MinBatteryPercent)
+    if (bike.BatteryPercent < MinBatteryPercent)
     {
       return BookingResult.BatteryTooLow;
     }
