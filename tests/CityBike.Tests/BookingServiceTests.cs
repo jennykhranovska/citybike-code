@@ -117,4 +117,25 @@ public class BookingServiceTests
     Assert.Equal(BookingResult.UnlockFailed, result);
     unlockClient.Verify(x => x.Unlock(1), Times.Once());
   }
+  [Fact]
+  public void Book_BatteryExactly10_ReturnsUnlocked()
+  {
+    var bikes = new Mock<IBikeRepository>();
+    var unlockClient = new Mock<IUnlockClient>();
+
+    var bike = new Bike(3, "Available", 10);
+
+    bikes.Setup(x => x.GetById(3)).Returns(bike);
+    unlockClient.Setup(x => x.Unlock(3)).Returns(true);
+
+    var service = new BookingService(
+        bikes.Object,
+        unlockClient.Object
+    );
+
+    var result = service.Book(3);
+
+    Assert.Equal(BookingResult.Unlocked, result);
+    unlockClient.Verify(x => x.Unlock(3), Times.Once());
+  }
 }
