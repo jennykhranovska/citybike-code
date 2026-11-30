@@ -30,7 +30,7 @@ app.MapGet("/api/admin/customers", (HttpContext context) =>
 {
   bool hasKey = context.Request.Headers.TryGetValue("X-Api-Key", out var key);
 
-  if (!hasKey || key != "test-admin-key")
+  if (!hasKey || key != "fel-nyckel")
   {
     return Results.Unauthorized();
   }

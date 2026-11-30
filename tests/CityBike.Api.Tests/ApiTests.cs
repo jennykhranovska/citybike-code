@@ -49,4 +49,26 @@ public class ApiTests : IClassFixture<WebApplicationFactory<Program>>
 
     Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
   }
+
+  [Fact]
+  public async Task GetAdminCustomers_WithoutKey_ReturnsUnauthorized()
+  {
+    HttpResponseMessage response =
+        await _client.GetAsync("/api/admin/customers");
+
+    Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+  }
+  [Fact]
+  public async Task GetAdminCustomers_WithKey_ReturnsOk()
+  {
+    var request = new HttpRequestMessage(
+        HttpMethod.Get, "/api/admin/customers");
+
+    request.Headers.Add("X-Api-Key", "test-admin-key");
+
+    HttpResponseMessage response =
+        await _client.SendAsync(request);
+
+    Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+  }
 }
