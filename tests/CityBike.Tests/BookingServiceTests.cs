@@ -30,12 +30,7 @@ public class BookingServiceTests
     var bikes = new Mock<IBikeRepository>();
     var unlockClient = new Mock<IUnlockClient>();
 
-    var bike = new Bike
-    {
-      Id = 1,
-      Status = "Booked",
-      BatteryPercent = 80
-    };
+    var bike = new Bike(2, "Booked", 64);
 
     bikes.Setup(x => x.GetById(1))
          .Returns(bike);
