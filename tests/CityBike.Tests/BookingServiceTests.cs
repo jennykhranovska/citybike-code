@@ -49,6 +49,30 @@ public class BookingServiceTests
         Times.Never()
     );
   }
+  [Fact]
+  public void Book_LowBattery_ReturnsBatteryTooLow()
+  {
+    var bikes = new Mock<IBikeRepository>();
+    var unlockClient = new Mock<IUnlockClient>();
 
+    var bike = new Bike(3, "Available", 9);
+
+    bikes.Setup(x => x.GetById(3))
+         .Returns(bike);
+
+    var service = new BookingService(
+        bikes.Object,
+        unlockClient.Object
+    );
+
+    var result = service.Book(3);
+
+    Assert.Equal(BookingResult.BatteryTooLow, result);
+
+    unlockClient.Verify(
+        x => x.Unlock(It.IsAny<int>()),
+        Times.Never()
+    );
+  }
 
 }
